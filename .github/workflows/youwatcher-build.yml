@@ -1,0 +1,32 @@
+name: youwatcher-build-reminder
+
+# Reminds LA5 to check the youwatcher Windows build (GitHub Actions) and
+# proceed with the release when it finishes. Delivered to Leon's chat.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # every 10 minutes, UTC
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tailscale (join tailnet to reach gateway)
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+
+      - name: Send reminder to LA5 chat
+        env:
+          EC2_GATEWAY_TOKEN: ${{ secrets.EC2_GATEWAY_TOKEN }}
+          MSG: |
+            [⏰ Reminder] youwatcher Windows build check.
+            Check the latest run of the "Build youwatcher Windows installer" workflow in repo Walusimbi-Leon1/youwatcher (see https://github.com/Walusimbi-Leon1/youwatcher/actions).
+            - If the latest run is still in_progress/queued: just reply NO_REPLY (stay quiet).
+            - If it completed successfully: download the youwatcher-*.exe installer artifact, create a GitHub Release on Walusimbi-Leon1/youwatcher with the .exe attached (per Leon's instruction: updated .exe for users to download), and tell Leon it's done.
+            - If it failed: tell Leon it failed with the run URL and investigate the logs.
+            Keep any reply short and natural.
+        run: bash scripts/send-reminder.sh
