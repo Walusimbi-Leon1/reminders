@@ -1,0 +1,33 @@
+name: youbooks-build-reminder
+
+# Reminds LA5 to check the youbooks Windows app build (GitHub Actions) and
+# publish the .exe as a release when it finishes. Delivered to Leon's chat.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # every 10 minutes, UTC
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tailscale (join tailnet to reach gateway)
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+
+      - name: Send reminder to LA5 chat
+        env:
+          EC2_GATEWAY_TOKEN: *** secrets.EC2_GATEWAY_TOKEN }}
+          MSG: |
+            [⏰ Reminder] youbooks Windows app build check.
+            Check the latest run of the "Build youbooks Windows app" workflow in repo Walusimbi-Leon1/youbooks (see https://github.com/Walusimbi-Leon1/youbooks/actions).
+            - If still in_progress/queued: reply NO_REPLY (stay quiet).
+            - If completed successfully: download the youbooks-setup-*.exe and youbooks-portable-*.exe artifacts, create a GitHub Release on Walusimbi-Leon1/youbooks (tag v1.0.0) with both .exe files attached, and tell Leon it's done.
+            - If it failed: tell Leon it failed with the run URL and investigate the logs.
+            - If you have ALREADY created the v1.0.0 release with the exes: reply NO_REPLY (nothing to do).
+            Keep any reply short and natural.
+        run: bash scripts/send-reminder.sh
