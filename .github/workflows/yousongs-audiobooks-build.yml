@@ -1,0 +1,33 @@
+name: yousongs-audiobooks-build-reminder
+
+# Reminds LA5 to check the yousongs + youaudiobooks Windows app builds and
+# publish releases when they finish. Delivered to Leon's chat.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # every 10 minutes, UTC
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tailscale (join tailnet to reach gateway)
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+
+      - name: Send reminder to LA5 chat
+        env:
+          EC2_GATEWAY_TOKEN: *** secrets.EC2_GATEWAY_TOKEN }}
+          MSG: |
+            [⏰ Reminder] yousongs + youaudiobooks Windows builds check.
+            Check the latest runs of "Build yousongs Windows app" (repo YouSongs7) and "Build youaudiobooks Windows app" (repo youaudiobooks).
+            - If either is still in_progress/queued: reply NO_REPLY (stay quiet).
+            - For each repo whose build completed successfully and whose v1.0.0 release is NOT yet created: download the setup + portable exe artifacts, create a GitHub Release v1.0.0 on that repo with both exes attached, and tell Leon.
+            - If a build failed: tell Leon with the run URL and investigate.
+            - If all done (releases created or builds still running): reply NO_REPLY unless there is news.
+            Keep any reply short and natural.
+        run: bash scripts/send-reminder.sh
