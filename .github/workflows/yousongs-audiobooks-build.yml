@@ -5,7 +5,7 @@ name: yousongs-audiobooks-build-reminder
 
 on:
   schedule:
-    - cron: '*/10 * * * *'   # every 10 minutes, UTC
+    - cron: '0 0 1 1 *'   # DISABLED: v1.0.0 releases published 2026-08-05
   workflow_dispatch:
 
 jobs:
