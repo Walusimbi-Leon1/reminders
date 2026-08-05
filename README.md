@@ -1,4 +1,7 @@
 # reminders
+<<<<<<< HEAD
+Cron-style reminders for LA5 via GitHub Actions + OpenClaw gateway. Each workflow = one recurring reminder delivered to the chat.
+=======
 
 **Cron-style reminders for LA5, powered by GitHub Actions.**
 
@@ -51,3 +54,4 @@ curl -s -X POST http://100.114.90.6:18789/v1/chat/completions \
 
 The session key above is Leon's dashboard chat; other sessions can be targeted
 by changing the key (see `scripts/send-reminder.sh`).
+>>>>>>> 9a29a0e (Add reminders hub: send-reminder script + youwatcher build reminder workflow)
