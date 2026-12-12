@@ -4,8 +4,6 @@ name: youbooks-build-reminder
 # publish the .exe as a release when it finishes. Delivered to Leon's chat.
 
 on:
-  schedule:
-    - cron: '0 0 1 1 *'   # DISABLED: v1.0.0 published 2026-08-05 (kept for manual dispatch)
   workflow_dispatch:
 
 jobs:
