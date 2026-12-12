@@ -4,8 +4,6 @@ name: yousongs-audiobooks-build-reminder
 # publish releases when they finish. Delivered to Leon's chat.
 
 on:
-  schedule:
-    - cron: '0 0 1 1 *'   # DISABLED: v1.0.0 releases published 2026-08-05
   workflow_dispatch:
 
 jobs:
