@@ -4,8 +4,6 @@ name: youwatcher-build-reminder
 # proceed with the release when it finishes. Delivered to Leon's chat.
 
 on:
-  schedule:
-    - cron: '*/10 * * * *'   # every 10 minutes, UTC
   workflow_dispatch:
 
 jobs:
